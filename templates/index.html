@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relay — Job Ingestion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="brand">
+      <h1>Relay<span class="accent-dot">.</span></h1>
+      <p class="tagline">Job ingestion pipeline — live status</p>
+    </div>
+    <button id="trigger-btn">Trigger fetch</button>
+  </header>
+
+  <section class="metrics">
+    <div class="metric-card metric-primary">
+      <span class="metric-label">Pipeline state</span>
+      <span id="breaker-pill" class="pill pill-unknown">—</span>
+      <span id="last-success" class="metric-sub">—</span>
+    </div>
+
+    <div class="metric-card">
+      <span class="metric-label">Requests this window</span>
+      <span id="requests-value" class="metric-number">—</span>
+      <div class="bar-track"><div id="requests-bar" class="bar-fill bar-accent"></div></div>
+    </div>
+
+    <div class="metric-card">
+      <span class="metric-label">Consecutive failures</span>
+      <span id="failures-value" class="metric-number">—</span>
+      <div class="bar-track"><div id="failures-bar" class="bar-fill bar-danger"></div></div>
+    </div>
+
+    <div class="metric-card">
+      <span class="metric-label">Next scheduled fetch</span>
+      <span id="next-fetch-value" class="metric-number">—</span>
+      <div class="bar-track"><div id="freshness-bar" class="bar-fill bar-neutral"></div></div>
+    </div>
+  </section>
+
+  <section class="jobs-section">
+    <div class="jobs-header">
+      <h2>Listings <span id="job-count" class="job-count-badge">0</span></h2>
+    </div>
+    <div id="jobs-grid" class="jobs-grid"></div>
+    <div id="empty-state" class="empty-state" hidden>No jobs stored yet — trigger a fetch to populate.</div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
