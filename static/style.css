@@ -252,6 +252,7 @@ body {
 .job-meta-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -266,10 +267,11 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: var(--state-closed);
-  background: var(--state-closed-bg);
+  color: #dc2626;
+  background: #fee2e2;
   border-radius: var(--radius-sm);
   padding: 2px 7px;
+  margin-left: auto;
 }
 
 .tags {
@@ -282,12 +284,15 @@ body {
 .tag-chip {
   font-size: 11.5px;
   font-weight: 500;
-  color: var(--ink-soft);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   padding: 3px 8px;
+  border: 1px solid transparent;
 }
+
+.tag-chip-0 { color: #3b5fc4; background: #e8edfb; }
+.tag-chip-1 { color: #7a3bc4; background: #f1e8fb; }
+.tag-chip-2 { color: #1f8a72; background: #e2f5f0; }
+.tag-chip-3 { color: #b4650f; background: #fbeee0; }
 
 .empty-state {
   padding: 60px 12px;

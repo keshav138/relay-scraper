@@ -86,7 +86,7 @@ function renderJobs(jobs) {
           <span class="job-location">${escapeHtml(job.location || "Location n/a")}</span>
           ${job.remote ? '<span class="remote-badge">Remote</span>' : ""}
         </div>
-        ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+        ${tags.length ? `<div class="tags">${tags.map((t, i) => `<span class="tag-chip tag-chip-${i % 4}">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
       </div>
     `;
   }).join("");
